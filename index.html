@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestra Historia - Priscila</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@400;600&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="musica.mp3" type="audio/mp3">
+    </audio>
+
+    <div id="hearts-background"></div>
+    <div id="fireflies"></div> <div class="vignette"></div> <div class="scene active" id="scene-0">
+        <div class="glass-card entrance-anim">
+            <h1 class="main-title">Priscila</h1>
+            <p class="subtitle pulse-text">Una historia escrita para ti...</p>
+            <button class="btn-start" onclick="iniciarHistoria()">
+                <i class="fas fa-book-open"></i> Abrir
+            </button>
+        </div>
+    </div>
+
+    <div class="scene" id="scene-1">
+        <h2 class="slow-fade-text">Hola, mi vida...</h2>
+        <p class="romantic-text delay-1">Hoy no es un día cualquiera.</p>
+    </div>
+
+    <div class="scene" id="scene-2">
+        <h1 class="big-message soft-zoom-text">Quería detener el tiempo...</h1>
+        <p class="subtitle delay-1">Y recordarte por qué te elegí.</p>
+    </div>
+
+    <div class="scene" id="scene-3">
+        <div class="icon-glow">
+            <i class="fas fa-gamepad gamer-icon float-anim"></i>
+        </div>
+        <p class="romantic-text">Quién diría que entre juegos y risas...</p>
+        <p class="romantic-text delay-1">Encontraría al amor de mi vida.</p>
+    </div>
+
+    <div class="scene" id="scene-4">
+        <p class="intro-text">Todo cambió para siempre el...</p>
+        <h1 class="date-text">12 de Diciembre, 2024</h1>
+        <p class="subtitle delay-1">El día que mi mundo se iluminó.</p>
+    </div>
+
+    <div class="scene" id="scene-5">
+        <p class="romantic-text italic-font" id="text-typewriter"></p>
+    </div>
+
+    <div class="scene" id="scene-6">
+        <div class="floating-words-container">
+            <span class="float-word w1">Tu risa</span>
+            <span class="float-word w2">Tu voz</span>
+            <span class="float-word w3 highlight">Tu Corazón</span>
+        </div>
+    </div>
+
+    <div class="scene" id="scene-7">
+        <div class="distance-map">
+            <i class="fas fa-map-marker-alt point p1"></i>
+            <div class="distance-line"></div>
+            <i class="fas fa-heart point p2"></i>
+        </div>
+        <p class="subtitle">Sé que hay kilómetros entre nosotros...</p>
+    </div>
+
+    <div class="scene" id="scene-8">
+        <p class="big-message fade-in-out">Y que a veces duele no poder abrazarte...</p>
+    </div>
+
+    <div class="scene" id="scene-9">
+        <h1 class="main-title firm-text">Pero mi corazón vive contigo.</h1>
+        <p class="subtitle">Cada segundo.</p>
+    </div>
+
+    <div class="scene" id="scene-10">
+        <div class="photo-frame-glow">
+            <img id="slideshow-img" src="" alt="Nosotros">
+            <div class="photo-overlay"></div> </div>
+        <p class="caption pulse-text">Eres mi lugar favorito en el mundo.</p>
+    </div>
+
+    <div class="scene" id="scene-11">
+        <p class="big-emotional-text soft-zoom-text">Pero esto es solo el comienzo...</p>
+    </div>
+
+    <div class="scene" id="scene-12">
+        <p class="romantic-text">
+            No quiero solo recuerdos digitales.<br>
+            Quiero despertar a tu lado.<br>
+            <strong>Quiero ver mis canas junto a las tuyas.</strong>
+        </p>
+    </div>
+
+    <div class="scene" id="scene-13">
+        <p class="romantic-text soft-zoom-text">Prometo amarte en cada partida de esta vida.</p>
+    </div>
+
+    <div class="scene" id="scene-14">
+        <p class="subtitle">Gracias por existir, Priss.</p>
+        <h2 class="big-message delay-1">Gracias por ser mi todo.</h2>
+    </div>
+
+    <div class="scene" id="scene-15">
+        <p class="final-intro">Llevamos escribiendo esta historia</p>
+        <div class="counter-box beat-anim">
+            <span id="days-count">0</span>
+            <span class="label">Días Maravillosos</span>
+        </div>
+        <h1 class="final-msg zoom-in-out">Te Amo Infinitamente ❤️</h1>
+        
+        <div class="hearts-explosion-final"></div>
+        
+        <a href="https://wa.me/?text=¡Amor,%20me%20encantó!%20Te%20amo%20demasiado%20😭❤️" target="_blank" class="btn-whatsapp">
+            <i class="fab fa-whatsapp"></i> Responderte
+        </a>
+        
+        <br>
+        <button class="btn-replay" onclick="location.reload()">Ver de nuevo</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

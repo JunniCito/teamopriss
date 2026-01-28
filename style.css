@@ -1,0 +1,183 @@
+:root {
+    --primary: #e31b6d; /* Rosa Intenso */
+    --wine: #2a080f;    /* Vino Muy Oscuro */
+    --gold: #ffca28;    /* Dorado Cálido */
+    --text: #fff;
+    --glass: rgba(255, 255, 255, 0.05);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background: radial-gradient(circle at center, #52001e 0%, #1a0005 100%);
+    color: var(--text);
+    font-family: 'Montserrat', sans-serif;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* EFECTO CINE (VIÑETA) */
+.vignette {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    box-shadow: inset 0 0 150px rgba(0,0,0,0.9);
+    pointer-events: none; z-index: 5;
+}
+
+/* --- ESCENAS --- */
+.scene {
+    position: absolute; width: 100%; height: 100%;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    opacity: 0; pointer-events: none; transition: opacity 2s ease-in-out;
+    padding: 20px; z-index: 10;
+}
+.scene.active { opacity: 1; pointer-events: all; }
+
+/* --- TIPOGRAFÍA DE LUJO --- */
+/* "Great Vibes" es la fuente cursiva más romántica */
+h1.main-title, h1.final-msg { 
+    font-family: 'Great Vibes', cursive; font-size: 5.5rem; color: #ff5e89; 
+    text-shadow: 0 0 20px rgba(255, 94, 137, 0.5);
+    margin-bottom: 20px;
+}
+
+.romantic-text { font-size: 1.6rem; line-height: 1.8; max-width: 700px; font-weight: 300; }
+.italic-font { font-style: italic; font-family: 'Cinzel', serif; color: var(--gold); }
+.big-message { font-family: 'Cinzel', serif; font-size: 2.8rem; line-height: 1.4; color: #fff; }
+
+.date-text { 
+    font-family: 'Cinzel', serif; font-size: 4rem; color: var(--gold); 
+    border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold);
+    padding: 10px 0; margin: 20px 0;
+}
+
+/* --- ELEMENTOS VISUALES --- */
+.gamer-icon { 
+    font-size: 6rem; color: #a29bfe; 
+    filter: drop-shadow(0 0 20px rgba(162, 155, 254, 0.6)); margin-bottom: 30px; 
+}
+
+/* Mapa de Distancia */
+.distance-map { display: flex; align-items: center; justify-content: center; margin-bottom: 30px; }
+.point { font-size: 2.5rem; color: var(--gold); margin: 0 15px; }
+.distance-line { 
+    width: 200px; height: 2px; background: rgba(255,255,255,0.3); position: relative;
+}
+.distance-line::after {
+    content: ''; position: absolute; top: -4px; left: 0; width: 10px; height: 10px;
+    background: var(--primary); border-radius: 50%; box-shadow: 0 0 10px var(--primary);
+    animation: moveDot 3s ease-in-out infinite alternate;
+}
+@keyframes moveDot { from { left: 0; } to { left: 100%; } }
+
+/* Marco de Foto con Efecto Vintage */
+.photo-frame-glow {
+    width: 320px; height: 480px; border: 5px solid #fff;
+    border-bottom: 50px solid #fff; /* Estilo Polaroid */
+    box-shadow: 0 0 50px rgba(0,0,0,0.7);
+    transform: rotate(-3deg); position: relative; overflow: hidden;
+    background: #000;
+}
+#slideshow-img { width: 100%; height: 100%; object-fit: cover; animation: slowZoom 10s infinite; }
+.photo-overlay {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle, transparent 40%, rgba(68, 17, 17, 0.4) 100%); /* Filtro rojizo */
+    pointer-events: none;
+}
+
+/* Palabras flotantes */
+.float-word { font-family: 'Great Vibes', cursive; font-size: 3.5rem; opacity: 0; transform: translateY(30px); transition: 1.5s; display: block; margin: 10px 0; }
+.float-word.show { opacity: 1; transform: translateY(0); }
+.float-word.highlight { color: var(--primary); font-size: 4.5rem; text-shadow: 0 0 20px var(--primary); }
+
+/* Contenedor Glass */
+.glass-card {
+    background: var(--glass); backdrop-filter: blur(8px);
+    padding: 4rem; border-radius: 20px; border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+}
+
+/* Botones */
+button {
+    margin-top: 25px; padding: 15px 45px; font-size: 1.1rem;
+    background: transparent; border: 1px solid rgba(255,255,255,0.5); color: #fff;
+    border-radius: 50px; cursor: pointer; transition: 0.4s;
+    font-family: 'Montserrat', sans-serif; letter-spacing: 2px; text-transform: uppercase;
+}
+button:hover { background: #fff; color: var(--wine); box-shadow: 0 0 25px #fff; }
+
+.btn-whatsapp {
+    display: inline-block; margin-top: 20px; padding: 12px 30px;
+    background: #25D366; color: white; border-radius: 50px; text-decoration: none;
+    font-weight: bold; font-family: 'Montserrat', sans-serif; transition: 0.3s;
+}
+.btn-whatsapp:hover { transform: scale(1.1); box-shadow: 0 0 15px #25D366; }
+
+/* --- ANIMACIONES Y LUCIÉRNAGAS --- */
+#fireflies { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+.firefly {
+    position: absolute; width: 4px; height: 4px; background: #ffd700;
+    border-radius: 50%; box-shadow: 0 0 10px #ffd700;
+    animation: fly 10s linear infinite; opacity: 0;
+}
+@keyframes fly {
+    0% { transform: translate(0,0); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translate(100px, -100px); opacity: 0; }
+}
+
+.heart-bg {
+    position: fixed; color: rgba(227, 27, 109, 0.3); z-index: 0;
+    animation: floatHeart linear forwards;
+}
+@keyframes floatHeart {
+    0% { transform: translateY(110vh) scale(0.5); opacity: 0; }
+    20% { opacity: 0.8; }
+    100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+}
+
+/* Animaciones de Texto */
+.slow-fade-text { opacity: 0; animation: fadeIn 3s ease forwards; }
+.delay-1 { animation-delay: 2s; opacity: 0; animation: fadeIn 3s ease 2s forwards; }
+@keyframes fadeIn { to { opacity: 1; } }
+@keyframes slowZoom { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+@keyframes pulse { 0% { opacity: 0.6; } 50% { opacity: 1; } 100% { opacity: 0.6; } }
+.pulse-text { animation: pulse 3s infinite; }
+.soft-zoom-text { animation: slowZoom 8s infinite alternate; }
+.beat-anim { animation: beat 1s infinite; }
+@keyframes beat { 0%, 100% { transform: scale(1); } 20% { transform: scale(1.1); } }
+
+/* --- AJUSTES PARA IPHONE / MÓVIL (Pégalo al final de style.css) --- */
+@media (max-width: 768px) {
+    /* Ajuste para que la barra de Safari no tape nada */
+    body { height: 100dvh; } 
+
+    /* Textos más pequeños para que quepan */
+    h1.main-title, h1.final-msg { font-size: 3.5rem; }
+    h1.date-text { font-size: 2.5rem; }
+    .big-message { font-size: 2rem; padding: 0 15px; }
+    .float-word { font-size: 3rem; }
+    .float-word.highlight { font-size: 4rem; }
+
+    /* Marco de foto adaptable al ancho del celular */
+    .photo-frame-glow {
+        width: 85vw; /* 85% del ancho de la pantalla */
+        height: 55vh; /* 55% del alto */
+    }
+
+    /* Asegurar que el texto no toque los bordes */
+    .romantic-text, .subtitle {
+        padding: 0 20px;
+        font-size: 1.3rem;
+    }
+    
+    /* Ajuste del mapa */
+    .distance-line { width: 100px; }
+    
+    /* Ajuste del contador final */
+    #days-count { font-size: 5rem; }
+}
